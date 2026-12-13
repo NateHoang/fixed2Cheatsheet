@@ -1,0 +1,1254 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Fixed 2 Cheatsheet</title>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
+
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu",
+          "Droid Sans", sans-serif, "Meiryo";
+        padding: 0 12px;
+      }
+
+      table {
+        border-collapse: collapse;
+        margin-bottom: 24px;
+        width: 100%;
+      }
+      table > thead > tr > th,
+      table > tbody > tr > td {
+        padding: 5px 10px;
+      }
+      table > thead > tr > th {
+        text-align: left;
+        border-bottom: 1px solid;
+      }
+      table > tbody > tr + tr > td {
+        border-top: 1px solid;
+      }
+
+      .tooltip {
+        position: relative;
+        cursor: pointer;
+        display: inline-block;
+      }
+      .tooltip img {
+        display: none;
+        position: absolute;
+        width: var(--tooltip-img-width, 300px);
+        height: auto;
+        border: 2px solid #f00;
+        background: #ffffcc;
+        padding: 5px;
+        z-index: 10;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(10px);
+        max-width: 90vw; /* ✅ prevents image from exceeding viewport width */
+        max-height: 80vh; /* ✅ keeps image inside visible page vertically */
+        object-fit: contain;
+        box-sizing: border-box;
+      }
+
+      .tooltip[data-position="below"] img {
+        bottom: auto;
+        top: 100%;
+      }
+
+      .tooltip:hover img {
+        display: block;
+        /* Reposition if too close to top or bottom of viewport */
+        top: auto;
+        bottom: auto;
+      }
+
+      .blurred {
+        filter: blur(3px);
+        transition: filter 0.3s ease;
+      }
+
+      table td:not(:first-child),
+      table td li {
+        cursor: pointer;
+      }
+
+      summary {
+        font-size: 22px;
+        font-weight: bold;
+        cursor: pointer;
+        margin: 16px 0;
+      }
+
+      details {
+        border: 2px solid #444;
+        border-radius: 8px;
+        padding: 10px;
+        background: #f9f9f9;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Protected Content</h2>
+    <p>Please enter the password to view the content:</p>
+    <input type="password" id="password" placeholder="Enter password" />
+    <button onclick="checkPassword()">Submit</button>
+    <div id="content" style="display: none; margin-top: 20px">
+      <!-- <div> -->
+      <div class="blur-buttons">
+        <button id="blurAll">Blur All (Press spacebar to blur)</button>
+        <button id="unblurAll">Unblur All (Press spacebar to unblue)</button>
+        <button
+          id="shuffleAllTables"
+          title="Shuffle each table's rows within its own details block"
+        >
+          Shuffle Tables (Press z to shuffle)
+        </button>
+        <button
+          id="resetTables"
+          title="Reset all tables to their original order"
+        >
+          Reset Tables (Press X to unshuffle)
+        </button>
+        <button id="toggleDetails">Expand/Collapse All (Press E)</button>
+        <button
+          id="darkModeToggle"
+          style="
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 9999;
+            padding: 8px 12px;
+            font-size: 14px;
+            cursor: pointer;
+          "
+        >
+          Dark mode
+        </button>
+      </div>
+      <br />
+      <details>
+        <summary>Lecture 3: Prep and Framework Design</summary>
+        <h2>Design Domains of an Optimal Restoration</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Design Domain</th>
+              <th>What It Demands</th>
+              <th>Specific Requirements</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Biologic</td>
+              <td>Preserve the tooth and its supporting tissues</td>
+              <td>
+                <ul>
+                  <li>Conservation of tooth structure</li>
+                  <li>Supragingival margins</li>
+                  <li>Harmonious occlusion</li>
+                  <li>Protection against tooth fracture</li>
+                  <li>Avoidance of overcontouring</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Restoration / tooth interface</td>
+              <td>Make the restoration stay on and last</td>
+              <td>
+                <ul>
+                  <li>Adhesion</li>
+                  <li>Enamel vs. dentin substrate</li>
+                  <li>Mechanical retention and resistance form</li>
+                  <li>Restoration durability</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Esthetic</td>
+              <td>Make it look acceptable</td>
+              <td>
+                <ul>
+                  <li>Mask discolored abutments</li>
+                  <li>Maximum thickness of porcelain</li>
+                  <li>Porcelain occlusal surfaces</li>
+                  <li>Subgingival margins</li>
+                  <li>Minimal display of metal</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Metal-Ceramic (PFM) Design Rules</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Value / Rule</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Occlusal reduction</td>
+              <td>1.5–2 mm</td>
+              <td>Allows adequate porcelain thickness over the framework</td>
+            </tr>
+            <tr>
+              <td>Ceramic veneer thickness</td>
+              <td>1–2 mm</td>
+              <td>Enough porcelain to build esthetic contour and shade</td>
+            </tr>
+            <tr>
+              <td>Metal-to-ceramic junction position</td>
+              <td>At least 1.5 mm from any occlusal contact</td>
+              <td>
+                Occlusal contacts dictate where the transition sits; porcelain
+                must not be loaded at its weak metal junction
+              </td>
+            </tr>
+            <tr>
+              <td>Metal-ceramic junction angle</td>
+              <td>90° butt-joint</td>
+              <td>Sound metal-ceramic bond</td>
+            </tr>
+            <tr>
+              <td>Facial porcelain extent</td>
+              <td>Extend into all surfaces visible when the patient smiles</td>
+              <td>Esthetics — hides metal</td>
+            </tr>
+            <tr>
+              <td>Opposing restoration material</td>
+              <td>Porcelain should occlude with porcelain; metal with metal</td>
+              <td>
+                Different materials have different wear resistance, so
+                mismatched pairs wear unevenly
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Alloy Selection: Metal Thickness Requirements</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Alloy Type</th>
+              <th>Noble Metal Content</th>
+              <th>Minimum Metal Thickness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Noble metal alloys</td>
+              <td>Greater than 25%</td>
+              <td>0.3 mm</td>
+            </tr>
+            <tr>
+              <td>Base metal alloys</td>
+              <td>Less than 25%</td>
+              <td>0.2 mm</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Required Material Properties for Frameworks</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>What It Means</th>
+              <th>Why the Framework Needs It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>High yield strength</td>
+              <td>Resists permanent deformation under force</td>
+              <td>Framework springs back instead of bending permanently</td>
+            </tr>
+            <tr>
+              <td>High modulus of elasticity (stiffness)</td>
+              <td>Resists flexure</td>
+              <td>Prevents the bridge from flexing under load</td>
+            </tr>
+            <tr>
+              <td>Biological compatibility</td>
+              <td>No adverse tissue or systemic reaction</td>
+              <td>Check medical history for metal allergy, e.g. nickel</td>
+            </tr>
+            <tr>
+              <td>Corrosion resistance</td>
+              <td>Resists degradation in the oral environment</td>
+              <td>Longevity of the metal framework</td>
+            </tr>
+            <tr>
+              <td>Coefficient of thermal expansion higher than porcelain</td>
+              <td>
+                Metal contracts more than the porcelain veneer as it cools
+              </td>
+              <td>
+                Puts the porcelain into compression, which is where it is
+                strongest
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Stress-Strain Curve Landmarks</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Landmark</th>
+              <th>Definition</th>
+              <th>Clinical Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Constant stress behaviour</td>
+              <td>
+                Under constant stress the material stretches; the further it
+                stretches, the more strain it experiences
+              </td>
+              <td>Like pulling a rubber band</td>
+            </tr>
+            <tr>
+              <td>Proportional limit (elastic limit)</td>
+              <td>
+                Stress is proportional to strain; the transition from elastic to
+                plastic deformation
+              </td>
+              <td>
+                Below this point the material returns to its original shape
+              </td>
+            </tr>
+            <tr>
+              <td>Yield strength</td>
+              <td>
+                Point at which the material undergoes 0.1% permanent deformation
+              </td>
+              <td>Measured at 0.1% offset; first permanent change</td>
+            </tr>
+            <tr>
+              <td>Ultimate tensile strength</td>
+              <td>Peak stress the material withstands</td>
+              <td>Marks the top of the curve</td>
+            </tr>
+            <tr>
+              <td>Necking</td>
+              <td>Strain causes localized narrowing of the cross-section</td>
+              <td>Occurs right before breaking</td>
+            </tr>
+            <tr>
+              <td>Breaking strength (fracture)</td>
+              <td>The point at which the material breaks</td>
+              <td>Terminal failure of the material</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Framework Fabrication Methods</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>How It Works</th>
+              <th>Key Consideration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cast</td>
+              <td>
+                Wax-up to full contour, cut wax back to framework design, lost
+                wax technique
+              </td>
+              <td>
+                <ul>
+                  <li>Susceptible to distortion</li>
+                  <li>Can be made from a printed framework</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Milled</td>
+              <td>CAD/CAM subtractive manufacturing</td>
+              <td>Materials: noble or base metal, zirconia, Emax</td>
+            </tr>
+            <tr>
+              <td>Printed</td>
+              <td>CAD/CAM additive manufacturing</td>
+              <td>Materials: noble or base metal, zirconia, Emax</td>
+            </tr>
+            <tr>
+              <td>Soldered</td>
+              <td>
+                Join pre-made components with a lower-melting-point solder
+              </td>
+              <td>Used to rejoin a sectioned framework</td>
+            </tr>
+            <tr>
+              <td>Welded</td>
+              <td>
+                Melt the parts themselves with a similar-melting-point filler
+              </td>
+              <td>
+                More often for RPD framework repair or non-precious frameworks
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Soldering vs. Welding</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Soldering</th>
+              <th>Welding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Are the joined surfaces melted?</td>
+              <td>
+                No — they are only prepared for a liquified solder to flow in
+              </td>
+              <td>
+                Yes — the adjacent metal surfaces being joined are heated and
+                melted
+              </td>
+            </tr>
+            <tr>
+              <td>Filler melting point</td>
+              <td>Lower than the metals being joined</td>
+              <td>
+                Similar to the pieces being joined; typically higher than 450°C
+              </td>
+            </tr>
+            <tr>
+              <td>Filler materials</td>
+              <td>
+                <ul>
+                  <li>Gold alloy</li>
+                  <li>Silver-palladium / white gold</li>
+                  <li>Base metal / welding wires</li>
+                </ul>
+              </td>
+              <td>Same family — base metal / welding wires</td>
+            </tr>
+            <tr>
+              <td>Technique controls</td>
+              <td>
+                <ul>
+                  <li>Constrict material to the exact area to be soldered</li>
+                  <li>
+                    Antiflux (graphite or iron oxide) constricts movement of the
+                    soldering material
+                  </li>
+                  <li>Flux then cleans the areas to be soldered</li>
+                  <li>
+                    Avoid flux contacting porcelain — it causes material defects
+                  </li>
+                </ul>
+              </td>
+              <td>Parts are heated to melting with a similar-melting filler</td>
+            </tr>
+            <tr>
+              <td>Typical use</td>
+              <td>
+                Rejoining a sectioned metal framework; joining components at a
+                soldering gap
+              </td>
+              <td>RPD framework repair; non-precious metal frameworks</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Rigid vs. Non-Rigid Connectors</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Rigid Connector</th>
+              <th>Non-Rigid Connector</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Design goal</td>
+              <td>
+                Optimal connectors that are easy to clean, strong and
+                esthetically pleasing
+              </td>
+              <td>
+                Act as a stress breaker or precision connector that permits
+                controlled movement
+              </td>
+            </tr>
+            <tr>
+              <td>Components</td>
+              <td>One continuous cast or milled junction</td>
+              <td>
+                <ul>
+                  <li>
+                    Mortise — the keyway, typically on the distal aspect of the
+                    more mesial abutment retainer
+                  </li>
+                  <li>
+                    Tenon — the extension that fits into the mortise like a key
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Placement for esthetics</td>
+              <td>
+                In the anterior region, place toward the lingual embrasure;
+                curve facio-lingually for hygiene access and avoid being too
+                large inciso-cervically
+              </td>
+              <td>Mortise box may need a dedicated preparation</td>
+            </tr>
+            <tr>
+              <td>Preparation requirement</td>
+              <td>Cross-section sized to the restorative material</td>
+              <td>
+                <ul>
+                  <li>May need to prepare a box for the mortise</li>
+                  <li>
+                    Component walls must be divergent and internally rounded
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Indications</td>
+              <td>Default design for short, well-aligned spans</td>
+              <td>
+                <ul>
+                  <li>Reduce negative occlusal forces on long-spanning FPDs</li>
+                  <li>Disrupt the deflection of the bridge</li>
+                  <li>
+                    Allow mediolateral flexure of the mandible during opening
+                    and closing, in the mandibular arch involving anterior and
+                    posterior abutments
+                  </li>
+                  <li>Shield pier abutments from stress</li>
+                  <li>Use where the path of insertion is not parallel</li>
+                  <li>
+                    Disrupt occlusal forces, preventing rotational forces on the
+                    pier abutment
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Connector Size: Material and Region</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Material / Region</th>
+              <th>Minimum Connector Cross-Section</th>
+              <th>Additional Criterion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lithium disilicate or zirconia — posterior</td>
+              <td>Approximately 16 mm²</td>
+              <td>
+                Larger cross-section needed because of the brittle nature of the
+                restoration
+              </td>
+            </tr>
+            <tr>
+              <td>Lithium disilicate or zirconia — anterior</td>
+              <td>Approximately 12 mm²</td>
+              <td>Same brittle-material rationale</td>
+            </tr>
+            <tr>
+              <td>Zirconia — three-unit FPD</td>
+              <td>At least 9 mm², but larger is needed with more pontics</td>
+              <td>
+                Needs at least 3–4 mm of abutment crown height to support a
+                connector large enough to withstand forces
+              </td>
+            </tr>
+            <tr>
+              <td>Zirconia — best fracture resistance</td>
+              <td>12 mm² with a rounded embrasure (Hafezeqoran et al. 2020)</td>
+              <td>Resisted fracture best under higher loads</td>
+            </tr>
+            <tr>
+              <td>Thickness effect</td>
+              <td>
+                Doubling thickness from 1.5 mm to 3 mm increases strength 8
+                times
+              </td>
+              <td>
+                Thickness dominates strength more than raw cross-sectional area
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Long-Spanning FPD Problems and Solutions</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>Mechanism</th>
+              <th>Solution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Excessive bridge deflection</td>
+              <td>Span flexes under occlusal load</td>
+              <td>Non-rigid connector disrupts the deflection of the bridge</td>
+            </tr>
+            <tr>
+              <td>Overload of pier abutment</td>
+              <td>
+                Lever effect — force on one side of a fulcrum produces load and
+                movement on the other
+              </td>
+              <td>
+                <ul>
+                  <li>Pier abutments distribute forces</li>
+                  <li>Pier abutments reduce forces</li>
+                  <li>
+                    Non-rigid connector shields the pier abutment from stress
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Rotational force on the pier abutment</td>
+              <td>Occlusal forces transmitted across a rigid span</td>
+              <td>
+                Non-rigid connector disrupts occlusal forces and prevents the
+                rotation
+              </td>
+            </tr>
+            <tr>
+              <td>Non-parallel path of insertion</td>
+              <td>Abutment teeth do not draw along one path</td>
+              <td>Non-rigid connector</td>
+            </tr>
+            <tr>
+              <td>Mandibular flexure during opening and closing</td>
+              <td>
+                Mediolateral flexure of the mandible, in the mandibular arch
+                involving anterior and posterior abutments
+              </td>
+              <td>Non-rigid connector</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Non-Seating FPD: Recognition and Repair</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>How does it present?</td>
+              <td>
+                The metal framework will not seat all the way on the preps and
+                generally rocks back and forth
+              </td>
+            </tr>
+            <tr>
+              <td>What must be ruled out first?</td>
+              <td>Make sure the pontic is not impinging on the tissues</td>
+            </tr>
+            <tr>
+              <td>What causes it?</td>
+              <td>
+                Distortion in the impression or in the fabrication process
+              </td>
+            </tr>
+            <tr>
+              <td>How is it corrected?</td>
+              <td>
+                <ol>
+                  <li>
+                    Section the connector of the abutment that is not seating
+                  </li>
+                  <li>
+                    Lute with self-curing pattern resin intraorally to index the
+                    pieces together
+                  </li>
+                  <li>
+                    Many labs will ask for an impression of the luted pieces
+                  </li>
+                  <li>
+                    Send back to the lab to get the connector soldered again
+                  </li>
+                  <li>Try in the framework again</li>
+                </ol>
+              </td>
+            </tr>
+            <tr>
+              <td>When is the best time to do this?</td>
+              <td>At the framework stage — best practice</td>
+            </tr>
+            <tr>
+              <td>What limits the technique?</td>
+              <td>It can only be done with a metal framework</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Connector Accessories and Design Faults</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Purpose</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Loop connector</td>
+              <td>Maintain a diastema</td>
+              <td>
+                Open loop linking adjacent crowns; shown in gold and silver
+                variants
+              </td>
+            </tr>
+            <tr>
+              <td>Facio-lingual connector curvature</td>
+              <td>Best access for oral hygiene</td>
+              <td>Keep it from being too large inciso-cervically</td>
+            </tr>
+            <tr>
+              <td>Lingual embrasure placement</td>
+              <td>Best esthetics in anterior regions</td>
+              <td>Hides the connector from the facial view</td>
+            </tr>
+            <tr>
+              <td>Poor connector design</td>
+              <td>Fails at the marginal and connector areas</td>
+              <td>
+                Shows marginal and connector faults on prepared teeth with
+                arrows marking the problem sites
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+      <br />
+      <details>
+        <summary>Lecture 4: Pontics</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Pontic Design</th>
+              <th>Mucosal contact</th>
+              <th>Surface form</th>
+              <th>Ridge clearance</th>
+              <th>Minimum height</th>
+              <th>Esthetics</th>
+              <th>Hygiene</th>
+              <th>Key indication</th>
+              <th>Key disadvantage</th>
+              <th>Materials</th>
+              <th>Surgical preparation needed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Saddle-ridge-lap</strong></td>
+              <td>Full mucosal contact</td>
+              <td>Concave</td>
+              <td>Contact over the full ridge</td>
+              <td>-</td>
+              <td>Not the reason to choose it</td>
+              <td>NOT recommended — not hygienic</td>
+              <td>Not indicated in modern practice</td>
+              <td>
+                <ul>
+                  <li>Causes tissue inflammation and ulceration</li>
+                  <li>Unhygienic</li>
+                </ul>
+              </td>
+              <td>-</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><strong>Sanitary</strong></td>
+              <td>No mucosal contact</td>
+              <td>Convex</td>
+              <td>2 mm distance from the ridge</td>
+              <td>At least 3 mm</td>
+              <td>Poor esthetics</td>
+              <td>Hygienic</td>
+              <td>All-metal FDPs, usually the posterior mandible</td>
+              <td>
+                <ul>
+                  <li>Can trap food particles</li>
+                  <li>Not great where vertical dimension is minimal</li>
+                  <li>Poor esthetics</li>
+                </ul>
+              </td>
+              <td>Suits all-metal FDPs</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><strong>Modified sanitary</strong></td>
+              <td>No mucosal contact</td>
+              <td>Concave</td>
+              <td>
+                Shown with a 2 mm clearance, but closer to the ridge than
+                standard sanitary
+              </td>
+              <td>Same requirement as sanitary</td>
+              <td>Poor esthetics</td>
+              <td>Hygienic</td>
+              <td>
+                Posterior sites wanting a hygienic design with a more closed
+                appearance
+              </td>
+              <td>
+                <ul>
+                  <li>Shares the sanitary limitations</li>
+                  <li>Areas can potentially impinge on tissue</li>
+                </ul>
+              </td>
+              <td>Suits all-metal FDPs</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><strong>Modified ridge-lap</strong></td>
+              <td>
+                Mucosal contact, limited to a T-shaped area in the anterior
+              </td>
+              <td>Concave toward the ridge</td>
+              <td>Contact limited to a T-shaped zone</td>
+              <td>-</td>
+              <td>Good esthetics in anterior and premolar regions</td>
+              <td>Acceptable when correctly contoured</td>
+              <td>Anterior and premolar regions where the ridge shows</td>
+              <td>More ridge coverage than a conical or ovate design</td>
+              <td>
+                <ul>
+                  <li>Metal-ceramic</li>
+                  <li>All resin</li>
+                  <li>All ceramic</li>
+                </ul>
+              </td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><strong>Conical</strong></td>
+              <td>Mucosal contact with the ridge, minimal</td>
+              <td>Convex</td>
+              <td>Minimal contact</td>
+              <td>-</td>
+              <td>Low esthetic demand only</td>
+              <td>Hygienic</td>
+              <td>
+                Molar areas with a knife-edge ridge and no high esthetic
+                requirement
+              </td>
+              <td>Not esthetic; limited to low-visibility molar sites</td>
+              <td>
+                <ul>
+                  <li>Metal-ceramic</li>
+                  <li>All resin</li>
+                  <li>All ceramic</li>
+                </ul>
+              </td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><strong>Ovate</strong></td>
+              <td>Mucosal contact, pressed into a surgically created site</td>
+              <td>Convex</td>
+              <td>Presses into the tissue site</td>
+              <td>-</td>
+              <td>
+                High esthetic demand — maxillary incisors, canines and premolars
+              </td>
+              <td>
+                Requires a well-adapted site for the tissue to seal against
+              </td>
+              <td>
+                Highly esthetic areas with an adequate ridge and a prepared site
+              </td>
+              <td>
+                Not great where the residual ridge has a significant defect or
+                resorption
+              </td>
+              <td>
+                <ul>
+                  <li>Metal-ceramic</li>
+                  <li>All resin</li>
+                  <li>All ceramic</li>
+                </ul>
+              </td>
+              <td>Yes — the site is created to accept the ovate form</td>
+            </tr>
+            <tr>
+              <td><strong>Modified ovate</strong></td>
+              <td>Mucosal contact, with facial contour migrated labially</td>
+              <td>Convex</td>
+              <td>
+                Presses into the tissue, facial contour moved 1–1.5 mm labially
+              </td>
+              <td>-</td>
+              <td>High esthetic zones, improved by the labial migration</td>
+              <td>
+                Provides a better seal with underlying tissues when
+                bucco-lingual thickness is insufficient
+              </td>
+              <td>
+                High esthetic areas where the horizontal ridge is too narrow
+              </td>
+              <td>May need surgical preparation of the site</td>
+              <td>
+                <ul>
+                  <li>Metal-ceramic</li>
+                  <li>All resin</li>
+                  <li>All ceramic</li>
+                </ul>
+              </td>
+              <td>May be required</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+    <style>
+      /* same as before */
+      .blurred {
+        filter: blur(10px);
+        transition: filter 0.3s ease;
+      }
+
+      /* Make clickable cursor for td */
+      table td:not(:first-child) {
+        cursor: pointer;
+      }
+
+      /* li inside blurred td will inherit blur from parent */
+      table td.blurred li {
+        filter: inherit;
+      }
+
+      .blur-buttons {
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      .blur-buttons button {
+        margin: 0 5px;
+        padding: 5px 12px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .blur-section li {
+        cursor: pointer;
+        margin-bottom: 6px;
+      }
+
+      /* Blur effect same as td */
+      .blur-section li.blurred {
+        filter: blur(10px);
+        transition: filter 0.3s ease;
+      }
+
+      /* Override for bold text so it always stays clear */
+      .blur-section li.blurred b {
+        filter: none !important;
+      }
+
+      .blur-section .blur-target {
+        cursor: pointer;
+        display: inline-block;
+      }
+
+      .blurred {
+        filter: blur(10px);
+        transition: filter 0.3s ease;
+      }
+
+      body.dark {
+        background: #0f1115;
+        color: #e8eaf0;
+      }
+      body.dark table > thead > tr > th,
+      body.dark table > tbody > tr > td {
+        color: #e8eaf0;
+      }
+      body.dark table > thead > tr > th {
+        border-bottom: 1px solid #3a3f4a;
+      }
+      body.dark table > tbody > tr + tr > td {
+        border-top: 1px solid #3a3f4a;
+      }
+      body.dark details {
+        background: #151922;
+        border-color: #5a616f;
+      }
+      body.dark .blur-buttons button {
+        background: #1b2230;
+        border: 1px solid #3a4252;
+        color: #e8eaf0;
+      }
+      body.dark input {
+        background: #151922;
+        color: #e8eaf0;
+        border-color: #3a4252;
+      }
+      body.dark button {
+        background: #1b2230;
+        border: 1px solid #3a4252;
+        color: #e8eaf0;
+      }
+    </style>
+    <script>
+      // === BLUR LOGIC (delegated for reliability after resets) ===
+      document.addEventListener("DOMContentLoaded", () => {
+        // Delegated click: blur targets
+        document.addEventListener("click", (e) => {
+          const target = e.target;
+          // Blur targets: any table td except first-child, or elements with class 'blur-target'
+          const blurTarget =
+            target.closest("td:not(:first-child)") ||
+            target.closest(".blur-target");
+          if (blurTarget) {
+            blurTarget.classList.toggle("blurred");
+          }
+        });
+
+        // Space toggles all blurables
+        document.addEventListener("keydown", (event) => {
+          if (event.code === "Space") {
+            const blurCells = document.querySelectorAll(
+              "table td:not(:first-child), .blur-section .blur-target",
+            );
+            const allBlurred = Array.from(blurCells).every((cell) =>
+              cell.classList.contains("blurred"),
+            );
+            blurCells.forEach((cell) => {
+              if (allBlurred) cell.classList.remove("blurred");
+              else cell.classList.add("blurred");
+            });
+            event.preventDefault();
+          }
+        });
+
+        // Buttons (if present)
+        const blurAllBtn = document.getElementById("blurAll");
+        const unblurAllBtn = document.getElementById("unblurAll");
+        if (blurAllBtn) {
+          blurAllBtn.addEventListener("click", () => {
+            document
+              .querySelectorAll(
+                "table td:not(:first-child), .blur-section .blur-target",
+              )
+              .forEach((el) => el.classList.add("blurred"));
+          });
+        }
+        if (unblurAllBtn) {
+          unblurAllBtn.addEventListener("click", () => {
+            document
+              .querySelectorAll(
+                "table td:not(:first-child), .blur-section .blur-target",
+              )
+              .forEach((el) => el.classList.remove("blurred"));
+          });
+        }
+      });
+
+      // === CUSTOM HEADER ELEMENT (unchanged) ===
+      class MyHeader extends HTMLElement {
+        connectedCallback() {
+          const text = this.innerHTML.trim() || "Section Title";
+
+          this.innerHTML = `
+        <div
+          style="
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            --tooltip-img-width: 400px;
+          "
+        >
+          ${text}
+        </div>
+        <br />
+      `;
+        }
+      }
+      customElements.define("my-header", MyHeader);
+
+      // === PASSWORD CHECK (unchanged) ===
+      function checkPassword() {
+        const enteredPassword = document.getElementById("password").value;
+        const correctPassword = "";
+        if (enteredPassword === correctPassword) {
+          document.getElementById("content").style.display = "block";
+          document.querySelector("h2").style.display = "none";
+          document.querySelector("p").style.display = "none";
+          document.getElementById("password").style.display = "none";
+          event.target.style.display = "none";
+        } else {
+          alert("Incorrect password. Please try again.");
+        }
+      }
+
+      // === SHUFFLE LOGIC (per-table inside details blocks) ===
+      function shuffleRowsInTable(table) {
+        const tbody = table.querySelector("tbody");
+        if (!tbody) return;
+
+        const rows = Array.from(tbody.querySelectorAll("tr"));
+        if (rows.length <= 1) return;
+
+        // Detach all rows
+        rows.forEach((row) => tbody.removeChild(row));
+
+        // Fisher-Yates shuffle
+        for (let i = rows.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [rows[i], rows[j]] = [rows[j], rows[i]];
+        }
+
+        // Re-attach in new order
+        for (const row of rows) tbody.appendChild(row);
+      }
+
+      /* Capture the original order of rows for all tables inside details blocks (on page load) */
+      function captureOriginalOrder() {
+        const data = new Map();
+        document.querySelectorAll("details table").forEach((tbl) => {
+          const tbody = tbl.querySelector("tbody");
+          if (!tbody) return;
+          const order = Array.from(tbody.querySelectorAll("tr")).map((tr) =>
+            tr.cloneNode(true),
+          );
+          data.set(tbl, order);
+        });
+        return data;
+      }
+
+      /* Restore original order for all tables inside details blocks */
+      function resetTablesToOriginal(orderMap) {
+        orderMap.forEach((originalRows, tbl) => {
+          const tbody = tbl.querySelector("tbody");
+          if (!tbody) return;
+          // Remove current rows
+          const current = Array.from(tbody.querySelectorAll("tr"));
+          current.forEach((row) => tbody.removeChild(row));
+
+          // Append copies in original order
+          originalRows.forEach((row) => tbody.appendChild(row.cloneNode(true)));
+        });
+      }
+
+      /* Shuffle every table inside every details block independently */
+      function shuffleAllTablesInDetails() {
+        const detailsBlocks = document.querySelectorAll("details");
+        detailsBlocks.forEach((det) => {
+          det.querySelectorAll("table").forEach((tbl) => {
+            shuffleRowsInTable(tbl);
+          });
+        });
+      }
+
+      /* Wire up UI and keyboard shortcuts (Z to shuffle, X to reset) */
+      document.addEventListener("DOMContentLoaded", () => {
+        // Prepare original order snapshot
+        const originalOrder = captureOriginalOrder();
+
+        // Button handlers
+        const btnShuffle = document.getElementById("shuffleAllTables");
+        if (btnShuffle) {
+          btnShuffle.addEventListener("click", () => {
+            shuffleAllTablesInDetails();
+          });
+        }
+
+        const btnReset = document.getElementById("resetTables");
+        if (btnReset) {
+          btnReset.addEventListener("click", () => {
+            resetTablesToOriginal(originalOrder);
+          });
+        }
+
+        const btnToggleDetails = document.getElementById("toggleDetails");
+
+        if (btnToggleDetails) {
+          btnToggleDetails.addEventListener("click", () => {
+            const detailsBlocks = Array.from(
+              document.querySelectorAll("details"),
+            );
+            const allOpen = detailsBlocks.every((details) => details.open);
+
+            detailsBlocks.forEach((details) => {
+              details.open = !allOpen;
+            });
+          });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener("keydown", (event) => {
+          const key = event.key.toLowerCase();
+          if (key === "z") {
+            shuffleAllTablesInDetails();
+            event.preventDefault();
+          } else if (key === "x") {
+            resetTablesToOriginal(originalOrder);
+            event.preventDefault();
+          } else if (key === "e") {
+            const detailsBlocks = Array.from(
+              document.querySelectorAll("details"),
+            );
+            const allOpen = detailsBlocks.every((details) => details.open);
+
+            detailsBlocks.forEach((details) => {
+              details.open = !allOpen;
+            });
+
+            event.preventDefault();
+          }
+        });
+      });
+      (function () {
+        const toggle = document.getElementById("darkModeToggle");
+        if (!toggle) return;
+
+        // Load saved preference
+        const saved = localStorage.getItem("darkMode");
+        if (saved === "true") document.body.classList.add("dark");
+
+        function updateLabel() {
+          toggle.textContent = document.body.classList.contains("dark")
+            ? "Light mode"
+            : "Dark mode";
+        }
+        updateLabel();
+
+        toggle.addEventListener("click", () => {
+          document.body.classList.toggle("dark");
+          const isDark = document.body.classList.contains("dark");
+          localStorage.setItem("darkMode", String(isDark));
+          updateLabel();
+        });
+      })();
+    </script>
+  </body>
+</html>
